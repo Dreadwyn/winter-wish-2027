@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c1653">
+<title>Записать поздравление</title>
+<style>
+@font-face{font-family:Card;src:url(italic.woff);font-style:italic}
+@font-face{font-family:Letter;src:url(body.woff)}
+@font-face{font-family:Label;src:url(sans.woff);font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;background:#07164d url(winter.webp) center bottom /cover fixed;color:#fff7eb;font:16px/1.5 system-ui,sans-serif}
+main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:26px 16px;background:#040d3e55}
+section{width:min(100%,480px);background:#0b1750f2;text-align:center;border:1px solid #ffe5ba50;border-radius:25px;padding:30px 20px}
+h1{margin:0;font:italic 400 clamp(36px,8vw,48px)/1 Card,serif;color:#ffcfda}
+p{margin:14px auto;max-width:360px}
+output{display:block;font:32px/1.6 Letter,serif;font-variant-numeric:tabular-nums;color:#ffe0ac}
+button,.save{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#ffcad5;color:#461830;border:0;border-radius:40px;font:bold 16px Label,sans-serif;padding:15px 23px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.65}
+button:before{content:'';width:14px;height:14px;border-radius:50%;background:#b62049}
+.running:before{border-radius:2px}
+audio{width:100%;margin:18px auto 10px}
+summary{cursor:pointer;color:#ffe1ad;text-align:center;padding:12px}
+details{text-align:left;font:16px/1.6 Letter,serif}
+small{display:block;color:#c7d4ef;font-size:14px;margin-top:12px}
+</style>
+<main><section>
+<h1>Голосовое поздравление</h1>
+<p id="status" role="status">Нажми «Записать» и разреши доступ к микрофону.</p>
+<output aria-live="off">00:00</output>
+<button>Записать</button>
+<div id="take" hidden><audio controls></audio><a class="save" download>Сохранить запись</a></div>
+<small>Запись остаётся на устройстве. Сохрани её до закрытия страницы.</small>
+<details><summary>Текст письма</summary>
+<p>Моя любимая! Поздравляю тебя с наступающим Новым годом!</p>
+<p>В этом году у нас были и прекрасные моменты, и непростые дни. И я так рад, солнышко, что мы прошли через всё это вместе.</p>
+<p>Я хочу быть с тобой в 2027 году. И в 2028-м. И ещё через год. И так до бесконечности.</p>
+<p>Я люблю тебя, жаным. В следующем году я буду лучше, чем в этом.</p>
+<p>Я люблю тебя, жаным моя! Я всем сердцем хочу встречать с тобой каждый Новый год.</p>
+</details>
+</section></main>
+<script>
+const get=q=>document.querySelector(q);
+const button=get('button'), clock=get('output'), player=get('audio'), save=get('a'), statusText=get('#status'), take=get('#take');
+let rec,stream,timer,url;
+function release(){
+  clearInterval(timer);
+  stream?.getTracks().forEach(track=>track.stop());
+  stream=null;
+  button.classList.remove('running');
+  button.disabled=false;
+  button.textContent=url?'Записать заново':'Записать';
+  take.hidden=!url;
+}
+function stop(){
+  if(rec?.state==='recording'){button.disabled=true;rec.stop()}
+}
+button.onclick=async()=>{
+  if(rec?.state==='recording'){stop();return}
+  if(url&&!confirm('Заменить текущую запись новой? Сначала сохрани её, если она нужна.'))return;
+  button.disabled=true;
+  player.pause();
+  statusText.textContent='Ожидаю доступ к микрофону…';
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    rec=new MediaRecorder(stream);
+    const chunks=[];
+    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    rec.onstop=()=>{
+      if(chunks.length){
+        const type=rec.mimeType||chunks[0].type;
+        if(url)URL.revokeObjectURL(url);
+        url=URL.createObjectURL(new Blob(chunks,{type}));
+        player.src=save.href=url;
+        save.download='zhanym.'+(type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm');
+        statusText.textContent='Прослушай поздравление и сохрани файл.';
+      }else statusText.textContent='Не удалось записать звук. Попробуй ещё раз.';
+      release();
+    };
+    rec.onerror=()=>{release();statusText.textContent='Запись прервалась. Проверь микрофон.'};
+    rec.start();take.hidden=true;
+    button.textContent='Остановить';button.classList.add('running');button.disabled=false;
+    statusText.textContent='Идёт запись. Говори в микрофон.';
+    const start=Date.now();clock.value='00:00';
+    timer=setInterval(()=>{
+      const s=Math.floor((Date.now()-start)/1000);
+      clock.value=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
+    },250);
+  }catch(e){
+    release();
+    statusText.textContent='Микрофон недоступен. Открой страницу в Chrome или Safari и разреши доступ либо используй диктофон телефона.';
+  }
+};
+window.addEventListener('pagehide',()=>{stop();release()});
+</script>
+</html>

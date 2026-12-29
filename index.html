@@ -61,12 +61,25 @@ p{margin:0 0 .85em}
 .year{font-size:20px;margin-bottom:8px}h1{font-size:10.7vh}.open{min-height:41px;margin-top:13px;font-size:14px}.cover{top:28%}}
 @media(min-aspect-ratio:19/10){.scene{height:100%;width:185vh;width:185dvh;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.open{transition:none}}
+
+.music{position:absolute;top:max(16px,env(safe-area-inset-top));right:18px;width:46px;height:46px;border:1px solid #ffedd479;border-radius:50%;background:#071643a8;display:grid;place-items:center;color:#ffe5bc;z-index:3}
+.music svg{width:23px;height:23px}
+.music[aria-pressed=true]{color:#57213d;background:#ffd2d9;border-color:#fff1cd}
+.music[aria-pressed=true] .off,.music[aria-pressed=false] .on{display:none}
+dialog .music{position:sticky;top:10px;float:left;margin:10px 0 0 10px;border:none;background:#fff8ed;color:#90354c;width:44px;height:44px}
+.seal{padding:0}
+.touch{position:absolute;background:none;border:0;padding:0;border-radius:45%;cursor:pointer}
+@media(max-width:550px){main .music{right:10px;top:max(10px,env(safe-area-inset-top));width:43px;height:43px}}
 </style>
 </head>
 <body>
+<audio id="song" src="wish.mp3" loop preload="metadata"></audio>
 <main>
+<button class="music" aria-label="Музыка" aria-pressed="false" title="Включить музыку">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></g><g class="on"><path d="M4 10v4m4-9v14m4-11v8m4-13v18m4-12v6"/></g></svg></button>
 <img class="scene" src="winter.webp" alt="Два зайчика в тёплых шарфах обнялись и смотрят на огни заснеженного городка.">
 <canvas aria-hidden="true"></canvas>
+<button class="touch" aria-label="Погладить зайчиков"></button>
 <section class="cover">
 <div class="year">
 <svg viewBox="0 0 100 16" aria-hidden="true"><path id="star" d="M0 8 77 7.2 77 8.8ZM88 0Q88 7 97 8Q88 9 88 16Q87 9 79 8Q87 7 88 0"/></svg>
@@ -80,6 +93,8 @@ p{margin:0 0 .85em}
 </section>
 </main>
 <dialog id="letter" aria-labelledby="dear">
+<button class="music" aria-label="Музыка" aria-pressed="false" title="Включить музыку">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></g><g class="on"><path d="M4 10v4m4-9v14m4-11v8m4-13v18m4-12v6"/></g></svg></button>
 <button class="close" aria-label="Закрыть письмо" autofocus><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 12 12M17 5 5 17"/></svg></button>
 <article>
 <div class="seal" aria-hidden="true">♥</div>
@@ -91,15 +106,39 @@ p{margin:0 0 .85em}
 <p class="end">Я люблю тебя, жаным моя! <span>❤️</span><br>Я всем сердцем хочу встречать с тобой каждый Новый&nbsp;год. <span>❤️</span></p>
 </article>
 </dialog>
+<script src="rabbits.js"></script>
 <script>
+const song=document.querySelector('#song');
+const buttons=document.querySelectorAll('.music');
+let chosen=false;
+song.volume=.65;
+function syncSong(){
+  buttons.forEach(button=>{
+    button.setAttribute('aria-pressed',String(!song.paused));
+    button.title=song.paused?'Включить музыку':'Выключить музыку';
+  });
+}
+function startSong(){
+  song.play().catch(syncSong);
+}
+song.onplay=song.onpause=syncSong;
+buttons.forEach(button=>button.onclick=e=>{
+  e.stopPropagation();chosen=true;
+  if(song.paused)startSong();else song.pause();
+});
 const dialog=document.querySelector('dialog');
-document.querySelector('.open').onclick=()=>{dialog.showModal();dialog.scrollTop=0};
+document.querySelector('.open').onclick=()=>{if(!chosen&&song.paused)startSong();dialog.showModal();dialog.scrollTop=0};
 document.querySelector('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let w,h,flakes=[],stars=[],bursts=[],frame,last=0,next=0,side=1;
 const r=Math.random;
+const scene=document.querySelector('.scene'),touch=document.querySelector('.touch');
+const rabbits=animateRabbits(canvas,scene,ctx);
+touch.onclick=e=>{e.stopPropagation();if(!motion.matches)rabbits.tickle()};
+scene.onload=size;
+rabbits.plate.onload=size;
 function size(){
   const ratio=Math.min(devicePixelRatio,2);
   w=canvas.parentElement.clientWidth;h=canvas.parentElement.clientHeight;
@@ -108,6 +147,9 @@ function size(){
   ctx.setTransform(ratio,0,0,ratio,0,0);
   flakes=Array.from({length:Math.min(150,Math.floor(w*h/7500)+26)},()=>({x:r()*w,y:r()*h,s:.35+1.55*r(),p:r()*6.28}));
   stars=Array.from({length:Math.floor(w/13)+14},()=>({x:r()*w,y:r()*h*.56,s:r()**4*3.9+.55,p:r()*6.28}));
+  rabbits.resize();
+  const box=scene.getBoundingClientRect();
+  Object.assign(touch.style,{left:(box.left+box.width*.37)+'px',top:(box.top+box.height*.574)+'px',width:box.width*.236+'px',height:box.height*.372+'px'});
   bursts=[];next=0;draw(performance.now());
 }
 function burst(x,y){
@@ -149,6 +191,7 @@ function draw(now){
     }
   }
   bursts=bursts.filter(b=>b.t<1);
+  if(!still)rabbits.paint(now);
   ctx.fillStyle='#fffbf5';
   for(const a of flakes){
     a.y+=dt*(8+14*a.s);a.x+=dt*(6+Math.sin(a.p+now*.001)*9);
