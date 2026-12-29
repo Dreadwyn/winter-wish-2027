@@ -13,9 +13,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:#08154e;color:#fff9eb;text-align:center;font:16px/1.4 system-ui,sans-serif}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(#08134650,#050e3b90 52%,#030930cf),url(winter.webp) center /cover;z-index:-1}
-main{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;padding:max(24px,env(safe-area-inset-top)) 14px max(22svh,env(safe-area-inset-bottom))}
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;padding:max(24px,env(safe-area-inset-top)) 14px max(26px,env(safe-area-inset-bottom))}
 h1{margin:0 0 28px;font:italic 400 clamp(40px,min(7.7vh,9vw),76px)/1.05 Card,Georgia,serif;color:#ffe1e1}
-figure{width:min(100%,860px,106vh);margin:0}
+figure{width:min(100%,730px,100vh);margin:0}
+.screen{position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 1px #ffe1e18a,0 14px 40px #04062580;background:#080e24}
+video{width:100%;aspect-ratio:16/9;display:block;object-fit:contain}
+#play{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;padding:0 0 0 4px;line-height:0;border:1px solid #fff0e7;background:#ffe3e9ec;color:#782943;box-shadow:0 4px 22px #190d2545;cursor:pointer;width:clamp(52px,9vw,72px);aspect-ratio:1}
+#play:hover{background:#fff1f2}
+#play:focus-visible{outline:3px solid white;outline-offset:4px}
 .back{background:#08154ecc;color:#fff8eb;border-color:#ffdebc8a}.back:hover{background:#1f3266}
 figcaption{margin-top:12px;font-size:14px;font-weight:500;text-shadow:0 2px 5px #070c32;color:#fff2d9}
 p{margin:19px auto 24px;max-width:32ch;font:400 clamp(26px,min(4.2vh,6.6vw),38px)/1.12 Ink,cursive;text-shadow:0 2px 9px #020729;text-wrap:balance}
@@ -29,11 +34,26 @@ a:hover{background:#ffe3e9}a:focus-visible{outline:3px solid #ffd899;outline-off
 <main>
 <h1>Для тебя, жаным</h1>
 <figure>
-<a href="https://rutube.ru/video/02fca91a94e4f0c088dc20469c64b147/" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.7Q5 1.4 7 2.6L17 8.8Q18.8 10 17 11.2L7 17.4Q5 18.6 5 16.3Z"/></svg>Смотреть на RUTUBE</a>
-<figcaption>«Когда Гарри встретил Салли» · 1989 · 2:08</figcaption>
+<div class="screen">
+<video aria-label="Мэнни признаётся Элли в любви" controls playsinline preload="metadata" poster="ice-poster.jpg" src="ice-age.mp4">
+<track kind="captions" src="ice-ru.vtt" srclang="ru" label="Русский">
+<a href="ice-age.mp4">Открыть видео</a>
+</video>
+<button id="play" type="button" aria-label="Воспроизвести видео" hidden><svg width="26" height="26" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3.7Q4 1.4 6 2.6L16 8.8Q17.8 10 16 11.2L6 17.4Q4 18.6 4 16.3Z"/></svg></button>
+</div>
+<figcaption>Мэнни и Элли · «Ледниковый период 2»</figcaption>
 </figure>
 <p>А я в полночь загадаю одно желание. Чтобы каждый Новый год мы встречали вместе.&nbsp;<span>♥</span></p>
-<a class="back" href="./?v=4#letter"><svg viewBox="0 0 26 21" fill="none" stroke="currentColor" stroke-width="1.6" width="22" aria-hidden="true"><rect x="1" y="2" width="24" height="17" rx="3"/><path d="m2 4 11 8 11-8"/></svg>Вернуться к письму</a>
+<a class="back" href="./?v=5#letter"><svg viewBox="0 0 26 21" fill="none" stroke="currentColor" stroke-width="1.6" width="22" aria-hidden="true"><rect x="1" y="2" width="24" height="17" rx="3"/><path d="m2 4 11 8 11-8"/></svg>Вернуться к письму</a>
 </main>
+<script>
+const clip = document.querySelector('video');
+const play = document.querySelector('#play');
+play.hidden = false;
+play.onclick = () => clip.play().catch(() => { play.hidden = true });
+clip.addEventListener('play', () => { play.hidden = true });
+clip.addEventListener('ended', () => { play.hidden = false });
+window.addEventListener('pagehide', () => clip.pause());
+</script>
 </body>
 </html>
