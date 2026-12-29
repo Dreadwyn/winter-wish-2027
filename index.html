@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#07154d">
+<title>С Новым годом, любимая! ❤️</title>
+<meta name="description" content="Маленькое письмо для тебя в канун 2027 года.">
+<meta property="og:title" content="Для тебя, жаным ❤️">
+<meta property="og:description" content="Открой моё новогоднее письмо">
+<meta property="og:image" content="https://dreadwyn.github.io/winter-wish-2027/winter.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='0' y='27' font-size='28'%3E❤️%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="winter.webp" as="image">
+<style>
+@font-face{font-family:Card;src:url(serif.woff);font-display:swap}
+@font-face{font-family:Card;src:url(italic.woff);font-style:italic;font-display:swap}
+@font-face{font-family:Label;src:url(sans.woff);font-weight:700;font-display:swap}
+@font-face{font-family:Letter;src:url(body.woff);font-display:swap}
+@font-face{font-family:Ink;src:url(writing.woff);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#061453;color:#fff9ea}
+main{height:100vh;height:100dvh;min-height:300px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#051345,#081a62 46%,#56568c 76%,#d3c5ed)}
+.scene{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:100%;z-index:-2}
+canvas{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.cover{position:absolute;top:29%;left:0;right:0;transform:translateY(-50%);text-align:center;pointer-events:none}
+.year{display:flex;align-items:center;justify-content:center;gap:.58em;font:400 clamp(23px,min(3vw,4.4vh),48px)/1 Card,serif;color:#ffdfad;margin:0 auto clamp(14px,2.6vh,36px);text-shadow:0 0 16px #ffae6677;font-variant-numeric:lining-nums}
+.year span{letter-spacing:.25em;padding-left:.25em}
+.year svg{width:2.6em;fill:currentColor}
+.year svg:last-child{transform:scaleX(-1)}
+h1{font:400 min(7.45vw,11.4vh)/.99 Card,Georgia,serif;margin:0;letter-spacing:-.035em;text-shadow:0 3px 22px #0d164a55}
+h1 em{display:block;font-size:1.12em;color:#ffc1cf;letter-spacing:-.025em}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit}
+button:focus-visible{outline:3px solid #fcbd66;outline-offset:5px}
+.open{pointer-events:auto;margin-top:clamp(22px,4.2vh,55px);border-radius:100px;border:1px solid #ffefe0;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#ffdae0,#ffbacb);color:#541e36;padding:0 1.85em;min-height:clamp(50px,7.1vh,66px);font:700 clamp(16px,1.22vw,20px)/1.3 Label,Arial,sans-serif;box-shadow:0 0 32px #ffaaaf40,0 6px 22px #170b493d;transition:transform .25s,box-shadow .25s}
+.open svg{width:1.44em}
+@media(hover:hover){.open:hover{transform:translateY(-3px);box-shadow:0 0 46px #ffbacc80}}
+.open:active{transform:scale(.97)}
+dialog{margin:auto;border:0;padding:0;max-width:none;width:min(94vw,580px);max-height:92vh;max-height:92dvh;background:#fff8ed;border-radius:15px;color:#482d3c;box-shadow:0 16px 90px #03072577;overscroll-behavior:contain;scrollbar-width:thin}
+dialog[open]{animation:unfold .45s cubic-bezier(.2,.76,.25,1)}
+dialog::backdrop{background:#050d38a8;backdrop-filter:blur(5px)}
+@keyframes unfold{from{transform:translateY(38px) scale(.95);opacity:0}}
+.close{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:44px;height:44px;display:grid;place-items:center;border:0;background:#fff8edee;border-radius:50%;color:#8a4053;z-index:2}
+.close:hover{background:#f7e5e1}
+article{position:relative;padding:32px clamp(25px,6vw,50px) 40px;font:400 clamp(16px,2.1vh,19px)/1.55 Letter,Georgia,serif}
+article:before{content:"";position:absolute;inset:9px;border:1px solid #d7af7eaa;border-radius:9px;pointer-events:none}
+.seal{padding-left:clamp(4px,calc(54px - 6vw),29px);width:100%;display:block;text-align:center;color:#b94861;font-size:25px;line-height:1.25}
+h2{margin:7px 0 18px;text-align:center;color:#90354c;font:italic 400 clamp(34px,7vw,45px)/1.02 Card,serif}
+p{margin:0 0 .85em}
+.end{font:400 clamp(26px,5vw,33px)/1.08 Ink,cursive;text-align:center;color:#992d4b;margin:22px auto 0;text-wrap:balance}
+.end span{font-size:.65em}
+@media(max-aspect-ratio:7/5){.scene{width:145vh;width:145dvh}.cover{top:29%}h1{font-size:min(10.6vw,11.4vh)}}
+@media(max-aspect-ratio:9/10){
+.scene{height:81%;width:auto;transform:translateX(-48.8%);mask-image:linear-gradient(transparent,#000 30%)}
+.cover{top:32%}h1{font-size:12.25vw;line-height:1.03}
+.year{font-size:clamp(25px,6vw,36px);margin-bottom:3.4vh}
+.open{margin-top:4.5vh;min-height:54px}
+}
+@media(max-aspect-ratio:3/5){.scene{height:min(82%,184vw)}.cover{top:34%}h1{font-size:12.7vw}}
+@media(max-height:570px) and (orientation:landscape){
+.year{font-size:20px;margin-bottom:8px}h1{font-size:10.7vh}.open{min-height:41px;margin-top:13px;font-size:14px}.cover{top:28%}}
+@media(min-aspect-ratio:19/10){.scene{height:100%;width:185vh;width:185dvh;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.open{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<img class="scene" src="winter.webp" alt="Два зайчика в тёплых шарфах обнялись и смотрят на огни заснеженного городка.">
+<canvas aria-hidden="true"></canvas>
+<section class="cover">
+<div class="year">
+<svg viewBox="0 0 100 16" aria-hidden="true"><path id="star" d="M0 8 77 7.2 77 8.8ZM88 0Q88 7 97 8Q88 9 88 16Q87 9 79 8Q87 7 88 0"/></svg>
+<span>2027</span>
+<svg viewBox="0 0 100 16" aria-hidden="true"><use href="#star"/></svg>
+</div>
+<h1>С Новым годом,<em>любимая!</em></h1>
+<button class="open" aria-haspopup="dialog" aria-controls="letter">
+<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><rect x="1.6" y="3.5" width="24.8" height="17.5" rx="3"/><path d="m2.4 5 11.6 9L25.6 5"/><path fill="#a7304b" stroke="#ffcad6" stroke-width="1.2" d="M14 17.8c-1.5-1.5-6-4-5.2-7 0.6-2.5 3.8-3.1 5.2-.9 1.4-2.2 4.6-1.6 5.2.9.8 3-3.7 5.5-5.2 7Z"/></svg>
+Открыть письмо</button>
+</section>
+</main>
+<dialog id="letter" aria-labelledby="dear">
+<button class="close" aria-label="Закрыть письмо" autofocus><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 12 12M17 5 5 17"/></svg></button>
+<article>
+<div class="seal" aria-hidden="true">♥</div>
+<h2 id="dear">Моя любимая!</h2>
+<p>Поздравляю тебя с наступающим Новым&nbsp;годом! ❤️</p>
+<p>В этом году у нас были и прекрасные моменты, и непростые дни. И я так рад, солнышко, что мы прошли через всё это вместе. ❤️</p>
+<p>Я хочу быть с тобой в 2027 году. И в 2028-м. И ещё через год. И так до бесконечности.</p>
+<p>Я люблю тебя, жаным. ❤️ В следующем году я буду лучше, чем в этом. ❤️❤️</p>
+<p class="end">Я люблю тебя, жаным моя! <span>❤️</span><br>Я всем сердцем хочу встречать с тобой каждый Новый&nbsp;год. <span>❤️</span></p>
+</article>
+</dialog>
+<script>
+const dialog=document.querySelector('dialog');
+document.querySelector('.open').onclick=()=>{dialog.showModal();dialog.scrollTop=0};
+document.querySelector('.close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let w,h,flakes=[],stars=[],bursts=[],frame,last=0,next=0,side=1;
+const r=Math.random;
+function size(){
+  const ratio=Math.min(devicePixelRatio,2);
+  w=canvas.parentElement.clientWidth;h=canvas.parentElement.clientHeight;
+  canvas.width=w*ratio;canvas.height=h*ratio;
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  flakes=Array.from({length:Math.min(150,Math.floor(w*h/7500)+26)},()=>({x:r()*w,y:r()*h,s:.35+1.55*r(),p:r()*6.28}));
+  stars=Array.from({length:Math.floor(w/13)+14},()=>({x:r()*w,y:r()*h*.56,s:r()**4*3.9+.55,p:r()*6.28}));
+  bursts=[];next=0;draw(performance.now());
+}
+function burst(x,y){
+  if(motion.matches)return;
+  if(bursts.length>=5)bursts.shift();
+  const l=Math.min(w*.19,h*.128);
+  bursts.push({x,y,t:0,color:r()>.45?'#ffb5b4':'#ffda94',rays:Array.from({length:38},(_,i)=>{
+    const a=(i+r()*.68)*Math.PI/19,s=l*(.37+.66*r());
+    return [Math.cos(a)*s,Math.sin(a)*s,r()]
+  })});
+}
+function draw(now){
+  cancelAnimationFrame(frame);
+  const still=motion.matches;
+  const dt=still?0:Math.min((now-last)/1000,.05);
+  last=now;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#ffe0a7';
+  for(const a of stars){
+    const s=a.s*(.78+.22*Math.sin(a.p+now*.002));
+    ctx.globalAlpha=.66+.29*Math.cos(a.p+now*.002);
+    ctx.beginPath();ctx.moveTo(a.x-s,a.y);ctx.lineTo(a.x,a.y-s*1.7);ctx.lineTo(a.x+s,a.y);ctx.lineTo(a.x,a.y+s*1.7);ctx.closePath();ctx.fill();
+  }
+  if(!still&&w/h<1.23&&now>=next){
+    burst(w*(side>0?.86:.13),h*(side>0?.09:.106));side*=-1;next=now+2650;
+  }
+  for(const b of bursts){
+    b.t+=dt/2.4;
+    const t=b.t;
+    ctx.fillStyle=b.color;
+    for(const [x,y,q] of b.rays){
+      for(let i=0;i<14;i++){
+        const age=t-i*.014;
+        if(age<0)break;
+        const f=1-Math.pow(1-age,4);
+        ctx.globalAlpha=Math.max(0,1-t*t)*(1-i/14)*(.7+.3*Math.sin(57*t+q*10+i));
+        ctx.beginPath();ctx.arc(b.x+x*f,b.y+y*f+age*age*h*.085,1.28-i*.065,0,Math.PI*2);ctx.fill();
+      }
+    }
+  }
+  bursts=bursts.filter(b=>b.t<1);
+  ctx.fillStyle='#fffbf5';
+  for(const a of flakes){
+    a.y+=dt*(8+14*a.s);a.x+=dt*(6+Math.sin(a.p+now*.001)*9);
+    if(a.y>h+3){a.x=r()*w;a.y=-3}if(a.x>w+3)a.x=-2;
+    ctx.globalAlpha=.56+.24*Math.sin(now*.001+a.p);
+    ctx.beginPath();ctx.arc(a.x,a.y,a.s,0,Math.PI*2);ctx.fill();
+  }
+  if(!still&&!dialog.open&&!document.hidden)frame=requestAnimationFrame(draw);
+}
+document.querySelector('main').onclick=e=>{if(!dialog.open)burst(e.clientX,e.clientY)};
+dialog.onclose=()=>{burst(w*.24,h*.3);burst(w*.76,h*.26);draw(performance.now())};
+motion.addEventListener('change',size);
+document.addEventListener('visibilitychange',()=>draw(performance.now()));
+window.addEventListener('resize',size);size();
+</script>
+</body>
+</html>
